@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>🎈 Happy Birthday, Reachy! 🎈</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fce4ec, #f8bbd0, #f48fb1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', cursive, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    canvas#confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 40px;
+      padding: 40px 30px;
+      max-width: 550px;
+      width: 100%;
+      box-shadow: 0 30px 40px rgba(0, 0, 0, 0.15), 0 10px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      border: 3px solid #ffffff;
+      animation: cardPop 0.8s ease-out;
+    }
+
+    @keyframes cardPop {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .card h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      color: #d81b60;
+      margin-bottom: 15px;
+      line-height: 1.2;
+      text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.2rem, 9vw, 3.8rem);
+      color: #4a148c;
+      margin: 10px 0 20px;
+      background: #fff9c4;
+      display: inline-block;
+      padding: 5px 25px;
+      border-radius: 50px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .countdown-section {
+      margin: 20px 0 15px;
+      background: rgba(255,235,238,0.7);
+      border-radius: 25px;
+      padding: 15px 10px;
+    }
+
+    .countdown-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #ad1457;
+      margin-bottom: 10px;
+    }
+
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .time-box {
+      background: white;
+      border-radius: 15px;
+      padding: 8px 12px;
+      min-width: 60px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+
+    .time-number {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #d81b60;
+      line-height: 1.2;
+    }
+
+    .time-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #6a1b9a;
+      font-weight: 600;
+    }
+
+    .birthday-message-hidden {
+      display: none;
+    }
+
+    .birthday-message-visible {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #d81b60;
+      margin: 15px 0;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); text-shadow: 0 0 20px #ff80ab; }
+      100% { transform: scale(1); }
+    }
+
+    .message {
+      font-size: 1.2rem;
+      color: #4e342e;
+      margin: 20px 0;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .signature {
+      margin-top: 25px;
+      font-style: italic;
+      color: #ad1457;
+      font-size: 1.3rem;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .cake-emoji {
+      font-size: 4rem;
+      display: block;
+      margin: 15px auto 0;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .balloon {
+      position: fixed;
+      bottom: -150px;
+      font-size: 4rem;
+      z-index: 5;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+      80% { opacity: 0.8; }
+      100% { transform: translateY(-110vh) rotate(30deg); opacity: 0; }
+    }
+
+    .balloon:nth-child(1) { left: 5%; animation-duration: 12s; font-size: 4.5rem; }
+    .balloon:nth-child(2) { left: 20%; animation-duration: 9s; font-size: 3.5rem; animation-delay: 2s; }
+    .balloon:nth-child(3) { left: 40%; animation-duration: 11s; font-size: 5rem; animation-delay: 1s; }
+    .balloon:nth-child(4) { left: 60%; animation-duration: 8s; font-size: 3.8rem; animation-delay: 3s; }
+    .balloon:nth-child(5) { left: 75%; animation-duration: 13s; font-size: 4.2rem; animation-delay: 0.5s; }
+    .balloon:nth-child(6) { left: 90%; animation-duration: 10s; font-size: 4.8rem; animation-delay: 2.5s; }
+
+    @media (max-width: 600px) {
+      .card { padding: 25px 20px; }
+      .time-box { min-width: 50px; padding: 6px 8px; }
+      .time-number { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎈</div>
+
+  <div class="card">
+    <h1>🎂 Happy Birthday! 🎉</h1>
+    <div class="name">Reachy</div>
+
+    <!-- Countdown section -->
+    <div class="countdown-section" id="countdown-container">
+      <div class="countdown-title">⏳ Countdown to August 12th ⏳</div>
+      <div class="timer" id="timer-display">
+        <div class="time-box"><div class="time-number" id="days">0</div><div class="time-label">Days</div></div>
+        <div class="time-box"><div class="time-number" id="hours">0</div><div class="time-label">Hours</div></div>
+        <div class="time-box"><div class="time-number" id="minutes">0</div><div class="time-label">Minutes</div></div>
+        <div class="time-box"><div class="time-number" id="seconds">0</div><div class="time-label">Seconds</div></div>
+      </div>
+    </div>
+    <!-- Celebration message (hidden until zero) -->
+    <div id="birthday-message" class="birthday-message-hidden">
+      🎊 It's August 12th! Happy Birthday, Reachy! 🎊
+    </div>
+
+    <p class="message">
+      Wishing you a day filled with sunshine, laughter, and all the things that make you smile.<br>
+      You are so loved, today and always! 💖
+    </p>
+    <p class="signature">With lots of love,<br> from your school family</p>
+    <span class="cake-emoji">🎂</span>
+  </div>
+
+  <script>
+    // Confetti (same as before)
+    (function() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+      const maxParticles = 120;
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd', '#01a3a4', '#f368e0'];
+      function random(min, max) { return Math.random() * (max - min) + min; }
+      function createParticle() {
+        return {
+          x: random(0, width), y: random(-20, -5), size: random(4, 10),
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: random(1.5, 4.5), speedX: random(-0.8, 0.8),
+          rotation: random(0, 360), rotationSpeed: random(-3, 3),
+          shape: Math.random() > 0.5 ? 'rect' : 'circle'
+        };
+      }
+      for (let i = 0; i < maxParticles; i++) particles.push(createParticle());
+
+      function drawParticle(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        if (p.shape === 'rect') {
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function updateParticle(p) {
+        p.y += p.speedY; p.x += p.speedX; p.rotation += p.rotationSpeed;
+        if (p.y > height + 10 || p.x < -20 || p.x > width + 20) {
+          p.y = random(-20, -5); p.x = random(0, width);
+          p.speedY = random(1.5, 4.5); p.speedX = random(-0.8, 0.8);
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let p of particles) { updateParticle(p); drawParticle(p); }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // 🕒 COUNTDOWN LOGIC
+    function updateCountdown() {
+      // Target: August 12, 2026 00:00:00 local time
+      const now = new Date();
+      const target = new Date(now.getFullYear(), 7, 12, 0, 0, 0); // month 7 = August (0-indexed)
+
+      // If target already passed this year (like after Aug 12), just show celebration
+      const diff = target - now;
+
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+      const countdownContainer = document.getElementById('countdown-container');
+      const birthdayMsg = document.getElementById('birthday-message');
+
+      if (diff <= 0) {
+        // Time's up – it's August 12th!
+        if (countdownContainer) countdownContainer.style.display = 'none';
+        if (birthdayMsg) {
+          birthdayMsg.classList.remove('birthday-message-hidden');
+          birthdayMsg.classList.add('birthday-message-visible');
+        }
+        return;
+      }
+
+      // Otherwise, show countdown
+      if (countdownContainer) countdownContainer.style.display = 'block';
+      if (birthdayMsg) {
+        birthdayMsg.classList.add('birthday-message-hidden');
+        birthdayMsg.classList.remove('birthday-message-visible');
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      daysEl.textContent = days;
+      hoursEl.textContent = String(hours).padStart(2, '0');
+      minutesEl.textContent = String(minutes).padStart(2, '0');
+      secondsEl.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
