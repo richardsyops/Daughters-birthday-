@@ -308,7 +308,8 @@
         for (let p of particles) { updateParticle(p); drawParticle(p); }
         requestAnimationFrame(animate);
       }
-      animate();
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) animate();
     })();
 
     // 🕒 COUNTDOWN LOGIC
